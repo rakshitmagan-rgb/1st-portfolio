@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rakshit — Freelance Web Developer</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Freelance web developer — Frontend, Backend, WordPress, Hosting & Payment integration">
+  <style>
+    /*
+      Minimalist portfolio CSS
+      - semantic sections
+      - CSS variables for easy theming
+      - responsive layout
+      - subtle animations and scroll effects
+    */
+    :root{
+      --bg:#0f1115;          /* page background */
+      --surface:#0b0d10;     /* dark panels */
+      --muted:#98a0aa;       /* secondary text */
+      --accent:#6c63ff;      /* primary accent */
+      --accent-2:#00c2a8;    /* secondary accent */
+      --glass:rgba(255,255,255,0.03);
+      --card:#0f161a;        /* card surface */
+      --radius:14px;
+      --container:1100px;
+      --fw: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:var(--fw);background:linear-gradient(180deg,var(--bg) 0%, #071022 60%);color:#e6eef6;line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--container);margin:0 auto;padding:0 1rem}
+
+    /* Global helpers */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    h1,h2,h3{margin:0}
+    p{margin:0}
+
+    /* Header / Nav (minimal) */
+    header.site-header{position:sticky;top:12px;z-index:50;padding:0.6rem 0}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:0.4px}
+    .nav-links{display:flex;gap:0.75rem}
+    .nav-links a{padding:0.45rem 0.6rem;border-radius:8px;color:var(--muted);font-weight:600}
+    .nav-links a:hover{background:var(--glass);color:#fff}
+
+    /* Layout */
+    main{padding:3rem 0}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center;padding:3rem 0}
+    .hero .title{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.02}
+    .hero .subtitle{color:var(--muted);margin-top:0.6rem}
+    .cta{display:flex;gap:0.6rem;margin-top:1.2rem}
+    .btn{display:inline-block;padding:0.6rem 0.9rem;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:#e6eef6;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:0;color:#071022}
+
+    /* Hero image / decorative */
+    .hero-visual{display:flex;justify-content:center}
+    .portrait{width:320px;height:320px;border-radius:50%;overflow:hidden;border:10px solid rgba(255,255,255,0.06);box-shadow:0 30px 80px rgba(2,6,23,0.6);background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+    .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Sections */
+    section{padding:2.4rem 0}
+    .section-title{font-size:1.15rem;margin-bottom:0.6rem}
+    .section-sub{color:var(--muted);margin-bottom:1rem}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:1.2rem;align-items:start}
+    .about p{color:var(--muted)}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem}
+    .skill-card{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:0.85rem;border-radius:10px}
+    .skill-title{font-weight:700;margin-bottom:0.5rem}
+    .skill-list{color:var(--muted);font-size:0.95rem}
+
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem}
+    .service{padding:1rem;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .service h4{margin-bottom:0.4rem}
+    .service p{color:var(--muted);font-size:0.95rem}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .project .meta{color:var(--muted);font-size:0.9rem;margin-top:0.6rem}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+    .contact-form input,.contact-form textarea{width:100%;padding:0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .contact-actions{display:flex;gap:0.6rem;margin-top:0.6rem}
+    .toast{position:fixed;right:20px;bottom:24px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071022;padding:0.6rem 0.9rem;border-radius:10px;box-shadow:0 12px 40px rgba(2,6,23,0.6);transform:translateY(8px);transition:opacity 300ms,transform 300ms;opacity:0;z-index:60}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .socials{display:flex;gap:0.6rem;margin-top:0.8rem}
+
+    /* Footer */
+    footer.site-footer{padding:2rem 0;text-align:center;color:var(--muted)}
+
+    /* Animations */
+    .fade-up{opacity:0;transform:translateY(18px) scale(0.995);transition:opacity 600ms ease,transform 700ms cubic-bezier(.2,.9,.2,1)}
+    .in-view{opacity:1;transform:none}
+
+    /* Subtle shimmer effect for passive text blocks */
+    .shimmer{position:relative;overflow:hidden}
+    .shimmer::after{content:"";position:absolute;left:-40%;top:0;height:100%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);transform:skewX(-20deg);animation:shimmer 2.2s linear infinite;pointer-events:none}
+    @keyframes shimmer{from{left:-40%}to{left:120%}}
+
+    /* Soft pulse for availability/highlight badges */
+    .pulse{display:inline-block;border-radius:6px;padding:0.08rem 0.35rem;background:linear-gradient(90deg,rgba(108,99,255,0.12),rgba(0,194,168,0.06));animation:pulse 2.6s ease-in-out infinite;transform-origin:center}
+    @keyframes pulse{0%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.02);filter:brightness(1.06)}100%{transform:scale(1)}}
+
+    /* Slight meta lift on reveal */
+    .meta{transition:transform 450ms,opacity 450ms}
+    .meta.in-view{transform:translateY(0)}
+
+    /* Disable motion for users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .shimmer::after,.pulse{animation:none}
+      .fade-up{transition:none;transform:none;opacity:1}
+    }
+
+    /* floating shapes (background) */
+    .float-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:visible}
+    .float{position:absolute;border-radius:50%;filter:blur(26px);opacity:0.7;mix-blend-mode:screen;transform:translate3d(0,0,0)}
+    .f1{width:360px;height:360px;background:radial-gradient(circle at 30% 30%, var(--accent), transparent 40%);left:-120px;top:-40px}
+    .f2{width:420px;height:420px;background:radial-gradient(circle at 70% 70%, var(--accent-2), rgba(255,255,255,0.06) 30%, transparent 55%);right:-120px;bottom:-80px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 260px}
+      .about-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:680px){
+      header.site-header{padding:0.25rem 0}
+      .nav-links{display:none}
+      .hero{grid-template-columns:1fr}
+      .hero-visual{order:-1;margin-bottom:1rem}
+      .portrait{width:220px;height:220px}
+      .projects-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+    }
+
+    /* Utility spacing */
+    .spacer{height:8px}
+
+    /* accessible focus */
+    a:focus{outline:3px solid rgba(108,99,255,0.2);outline-offset:3px}
+
+  </style>
+</head>
+<body>
+  <!-- Floating decorative shapes that react on scroll (parallax + color shift) -->
+  <div class="float-wrap" aria-hidden="true">
+    <div class="float f1" id="float1"></div>
+    <div class="float f2" id="float2"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand">Rakshit<span style="color:var(--accent)">.</span></div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div>
+        <h1 class="title">Hi, I'm Rakshit</h1>
+        <p class="subtitle shimmer">Freelance Web Developer — Frontend, Backend, WordPress</p>
+
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Work</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+
+        <p style="color:var(--muted);margin-top:1rem;max-width:54ch">I design and build fast, accessible websites for small businesses and freelancers. I focus on modern UI, reliable hosting, and payment integration.</p>
+      </div>
+
+    </section>
+
+    <!-- About -->
+    <section id="about" class="fade-up">
+      <div class="panel about-grid">
+        <div class="about">
+          <h2 class="section-title">About Me</h2>
+          <p class="section-sub">Short professional introduction</p>
+          <p class="shimmer" style="margin-top:0.6rem;color:var(--muted);max-width:60ch">I'm a freelance web developer building modern, maintainable websites. I take projects from discovery through design and deployment — specializing in performance, responsive design, and reliable e-commerce or booking integrations. I enjoy clean code, good UX, and delivering business value.</p>
+
+          <div style="margin-top:1rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+            <a class="btn" href="#projects">See Projects</a>
+            <a class="btn" href="#contact">Let's Talk</a>
+          </div>
+        </div>
+
+        <aside>
+          <div class="panel">
+            <h3 style="margin-bottom:0.6rem">Quick Facts</h3>
+            <ul style="list-style:none;padding:0;margin:0;color:var(--muted);font-size:0.95rem">
+              <li><strong>Location:</strong> <span class="shimmer">Delhi, India</span></li>
+              <li><strong>Role:</strong> <span class="shimmer">Fullstack Web Developer</span></li>
+              <li><strong>Availability:</strong> <span class="pulse">Freelance / Contract</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="fade-up">
+      <h3 class="section-title">Skills</h3>
+          <p class="section-sub">Frontend, backend, and tools I use regularly</p>
+
+      <div class="skills-grid" style="margin-top:0.9rem">
+        <div class="skill-card panel">
+          <div class="skill-title">Frontend</div>
+          <div class="skill-list">HTML • CSS • JavaScript • Responsive Design • Accessibility</div>
+        </div>
+        <div class="skill-card panel">
+          <div class="skill-title">Backend & Tools</div>
+          <div class="skill-list">Node.js • PHP • WordPress • Hosting & Domains • Git • Payment Integration</div>
+        </div>
+        <div class="skill-card panel">
+          <div class="skill-title">Design & Workflow</div>
+          <div class="skill-list">Figma • Prototyping • Performance Optimization • SEO Basics</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="fade-up">
+      <h3 class="section-title">Services</h3>
+      <p class="section-sub">What I offer</p>
+
+      <div class="services-grid" style="margin-top:0.9rem">
+        <div class="service">
+          <h4>Website Design</h4>
+          <p class="shimmer">Modern, user-centered designs tailored to your brand.</p>
+        </div>
+        <div class="service">
+          <h4>Website Development</h4>
+          <p class="shimmer">Fast, maintainable websites with clear structure and documentation.</p>
+        </div>
+        <div class="service">
+          <h4>WordPress Websites</h4>
+          <p class="shimmer">Custom themes, plugin configuration, and CMS training.</p>
+        </div>
+        <div class="service">
+          <h4>Small Business Sites</h4>
+          <p class="shimmer">Business, gym, and local sites optimized for conversion.</p>
+        </div>
+        <div class="service">
+          <h4>Hosting & Domains</h4>
+          <p class="shimmer">Setup, migrations, and ongoing maintenance.</p>
+        </div>
+        <div class="service">
+          <h4>Payment Integration</h4>
+          <p class="shimmer">Payment gateways (Stripe, PayPal) and e-commerce flows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Portfolio -->
+    <section id="projects" class="fade-up">
+      <h3 class="section-title">Selected Projects</h3>
+      <p class="section-sub">A few recent projects with tech used</p>
+
+      <div class="projects-grid" style="margin-top:0.9rem">
+        <article class="project">
+          <h4>Gym Website</h4>
+          <p class="meta">WordPress • Custom theme • Stripe</p>
+          <p class="shimmer" style="margin-top:0.6rem;color:var(--muted)">A conversion-focused site with booking and payment integration.</p>
+        </article>
+
+        <article class="project">
+          <h4>Portfolio Platform</h4>
+          <p class="meta">React • Node.js • Netlify</p>
+          <p class="shimmer" style="margin-top:0.6rem;color:var(--muted)">Interactive portfolio platform with CMS-backed content.</p>
+        </article>
+
+        <article class="project">
+          <h4>Local Business</h4>
+          <p class="meta">HTML • CSS • Hosting</p>
+          <p class="shimmer" style="margin-top:0.6rem;color:var(--muted)">Fast landing page, SEO basics, and simple CMS for updates.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="fade-up">
+      <h3 class="section-title">Contact</h3>
+      <p class="section-sub">Let's build something great together</p>
+
+      <div class="contact-grid" style="margin-top:0.9rem">
+           <!-- Contact form: currently configured to POST to Formspree.
+             To enable Formspree: set `data-endpoint` to your Formspree URL (https://formspree.io/f/your-id).
+             Example: data-endpoint="https://formspree.io/f/abcd1234"
+
+             Netlify Forms option (if you deploy to Netlify):
+             - Change the form to: <form name="contact" method="POST" data-netlify="true" class="contact-form panel" onsubmit="handleContact(event)">
+               and include: <input type="hidden" name="form-name" value="contact">
+             - Remove or clear `data-endpoint` when using Netlify Forms; Netlify will capture submissions.
+
+             Current active endpoint: Formspree (replace the ID to use your own).
+           -->
+          <form class="contact-form panel" data-endpoint="https://formspree.io/f/xnjaqppr" data-mailto="rakshitmagn@gmail.com" onsubmit="handleContact(event)">
+          <label class="sr-only">Name<input name="name" type="text" placeholder="Your name" required></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem">
+            <input name="name" type="text" placeholder="Your name" required>
+            <input name="email" type="email" placeholder="Your email" required>
+          </div>
+          <input name="subject" type="text" placeholder="Subject (optional)" style="margin-top:0.6rem">
+          <!-- Formspree helpers: optional hidden inputs -->
+          <input type="hidden" name="_subject" value="New portfolio message">
+          <input type="hidden" name="_captcha" value="false">
+          <textarea name="message" rows="6" placeholder="Message" required style="margin-top:0.6rem"></textarea>
+          <div class="contact-actions">
+            <button class="btn primary" type="submit">Send Message</button>
+            <button class="btn" type="reset">Reset</button>
+            <!-- Developer helper: simulate a successful submission without network -->
+            <button type="button" class="btn" id="simulate-submit">Simulate submission</button>
+          </div>
+          <div class="spacer"></div>
+          <div style="color:var(--muted);font-size:0.9rem">Or reach me: <a id="visible-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=rakshitmagn%40gmail.com" target="_blank" rel="noopener noreferrer">rakshitmagn@gmail.com</a> · <a href="https://github.com/rakshitmagan-rgb" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/rakshit-magan/" >LinkedIn</a></div>
+        </form>
+
+        <aside class="panel">
+          <h4>Availability</h4>
+          <p class="shimmer" style="color:var(--muted);margin-top:0.5rem">Open for freelance work. Typical projects start at small website builds and go up to full custom development.</p>
+
+          <div style="margin-top:1rem">
+            <strong>Phone</strong>
+            <div class="shimmer" style="color:var(--muted);margin-top:0.25rem">+91 9873918115</div>
+          </div>
+
+          <div style="margin-top:1rem">
+            <strong>Location</strong>
+            <div class="shimmer" style="color:var(--muted);margin-top:0.25rem">Delhi, India</div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div style="margin-bottom:0.6rem;color:var(--muted)">© <span id="year"></span> Rakshit — Built with care.</div>
+      <div style="color:var(--muted)">Made with HTML, CSS & JavaScript</div>
+    </div>
+  </footer>
+
+  <!-- Lightweight JS for animations, parallax, and form handling -->
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Small toast helper
+    function showToast(msg, ms=3000){
+      let t = document.getElementById('toast');
+      if(!t){
+        t = document.createElement('div');
+        t.id = 'toast';
+        t.className = 'toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.hidden = false;
+      requestAnimationFrame(()=> t.classList.add('show'));
+      setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=> t.hidden = true, 300); }, ms);
+    }
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // IntersectionObserver to reveal sections (fade-up)
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      },{threshold:0.16});
+
+      // Observe primary reveal blocks plus passive text blocks so subtle effects trigger on scroll
+      document.querySelectorAll('.fade-up, .shimmer, .meta').forEach(el=>obs.observe(el));
+    })();
+
+    // Floating shapes parallax + subtle hue shift on scroll
+    (function(){
+      const f1 = document.getElementById('float1');
+      const f2 = document.getElementById('float2');
+      function onScroll(){
+        const y = window.scrollY;
+        if(f1) f1.style.transform = `translateY(${y*0.08}px) rotate(${y*0.02}deg)`;
+        if(f2) f2.style.transform = `translateY(${y*-0.06}px) rotate(${y*0.01}deg)`;
+        const hue = Math.round((y/8)%360);
+        document.documentElement.style.setProperty('--accent', `hsl(${hue} 80% 60%)`);
+        document.documentElement.style.setProperty('--accent-2', `hsl(${(hue+60)%360} 75% 52%)`);
+      }
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    })();
+
+    // Enhanced form handler: POST to data-endpoint (Formspree/Netlify) if provided, else fall back to mailto
+    async function handleContact(e){
+      e.preventDefault();
+      const form = e.target;
+      const name = (form.name.value||'').trim();
+      const email = (form.email.value||'').trim();
+      const message = (form.message.value||'').trim();
+      if(!name || !email || !message){
+        showToast('Please complete name, email and message.', 2500);
+        return;
+      }
+
+      const endpoint = (form.dataset.endpoint||'').trim();
+      const subject = form.subject.value || 'Website inquiry';
+
+      if(endpoint){
+        // POST using FormData to support form endpoints that expect form encoding
+        try{
+          showToast('Sending message...', 4000);
+          const fd = new FormData(form);
+          // some services expect Accept: application/json
+          const res = await fetch(endpoint, {method:'POST', body: fd, headers:{'Accept':'application/json'}});
+          if(res.ok){
+            showToast('Message sent — thank you!', 3000);
+            form.reset();
+          } else {
+            const text = await res.text().catch(()=>res.statusText||'Error');
+            showToast('Submission failed: '+(text||res.status), 4000);
+          }
+        }catch(err){
+          showToast('Network error — try Gmail compose fallback.', 3500);
+          // fallback to Gmail compose using configured email
+          const mailTo = (form.dataset.mailto || 'rakshitmagn@gmail.com').trim();
+          const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(mailTo)}&su=${encodeURIComponent(subject)}&body=${body}`;
+          window.open(gmailUrl, '_blank');
+          form.reset();
+        }
+      } else {
+        // Gmail compose fallback (use configured email)
+        const mailTo = (form.dataset.mailto || 'rakshitmagn@gmail.com').trim();
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(mailTo)}&su=${encodeURIComponent(subject)}&body=${body}`;
+        window.open(gmailUrl, '_blank');
+        showToast('Opening Gmail compose in a new tab...', 2500);
+        form.reset();
+      }
+    }
+
+    // Respect reduced motion
+    (function(){
+      const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(prefersReduce){
+        document.querySelectorAll('.fade-up').forEach(el=>{el.style.transition='none';el.style.opacity=1;el.style.transform='none'});
+      }
+    })();
+
+    // Demo: simulate submission when developer clicks 'Simulate submission'
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const sim = document.getElementById('simulate-submit');
+      if(sim){
+        sim.addEventListener('click', ()=>{
+          const form = document.querySelector('.contact-form');
+          if(!form) return;
+          showToast('Simulating submission...', 2000);
+          setTimeout(()=>{
+            showToast('Message sent (simulated) — thank you!', 2500);
+            form.reset();
+          }, 1100);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
